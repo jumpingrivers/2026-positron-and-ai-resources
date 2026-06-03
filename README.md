@@ -1,10 +1,10 @@
 # Positron and Posit Assistant — workshop materials
 
 ## Slides
-- [Chapter 1: Positron](https://YOUR-GH-USERNAME.github.io/2026-positron-and-ai/slides/chapter1.html)
-- [Chapter 2: Introduction to Posit Assistant](https://YOUR-GH-USERNAME.github.io/2026-positron-and-ai/slides/chapter2.html)
-- [Chapter 3: Memory, Skills, and Permissions](https://YOUR-GH-USERNAME.github.io/2026-positron-and-ai/slides/chapter3.html)
-- [Chapter 4: Capstone](https://YOUR-GH-USERNAME.github.io/2026-positron-and-ai/slides/chapter4.html)
+- [Chapter 1: Positron](https://jumpingrivers.github.io/2026-positron-and-ai-resources/slides/chapter1.html)
+- [Chapter 2: Introduction to Posit Assistant](https://jumpingrivers.github.io/2026-positron-and-ai-resources/slides/chapter2.html)
+- [Chapter 3: Memory, Skills, and Permissions](https://jumpingrivers.github.io/2026-positron-and-ai-resources/slides/chapter3.html)
+- [Chapter 4: Capstone](https://jumpingrivers.github.io/2026-positron-and-ai-resources/slides/chapter4.html)
 
 ## Before the workshop
 See [notes/pre-workshop-setup.md](notes/pre-workshop-setup.md).
