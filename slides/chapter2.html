@@ -143,23 +143,13 @@ Kia Mack and Colin Gillespie
 </div>
 
 </section>
-<section class="slide level2">
-
-<!-- Aims:
-
-***Using Posit Assistant NOT Positron Assistant!!!***
-  * Introduction to Posit Assistant
-  * Getting set up with Posit Assistant
-  * Two basic exercises using Posit Assistant
--->
-</section>
 <section id="a-brief-history-of-names" class="slide level2">
 <h2>A brief history of names</h2>
 <ul>
 <li class="fragment"><strong>Positron Assistant</strong> — Positron’s first coding assistant - June 2025</li>
 <li class="fragment"><strong>DataBot</strong> - Exploratory Data Analysis focused AI assistant - August 2025</li>
 <li class="fragment"><strong>Posit Assistant</strong> - Consolidates and supersedes all previous tools - March 2026</li>
-<li class="fragment"><strong>Posit AI</strong> - Subscription service used to power Posit Assistant across Positron, RStudio and the terminal</li>
+<li class="fragment"><strong>Posit AI</strong> - Subscription service used to power Posit Assistant across Positron, RStudio and the terminal - March 2026</li>
 </ul>
 </section>
 <section id="cutting-edge" class="slide level2">
@@ -167,8 +157,8 @@ Kia Mack and Colin Gillespie
 <p>Very new, slim documentation — things may have changed since these slides were written.</p>
 <p>Official docs: <a href="https://posit-dev.github.io/assistant/" class="uri">https://posit-dev.github.io/assistant/</a></p>
 </section>
-<section id="discuss" class="slide level2">
-<h2>Discuss</h2>
+<section id="discuss-5-mins" class="slide level2">
+<h2>Discuss (5 mins)</h2>
 <ul>
 <li>Have you used AI tools in your data science or coding work?</li>
 <li>What did you ask it to do - write code, explain an error, explore data?</li>
@@ -178,7 +168,7 @@ Kia Mack and Colin Gillespie
 </section>
 <section id="from-two-tools-to-one" class="slide level2">
 <h2>From two tools to one</h2>
-<p>Two modes, chosen automatically:</p>
+<p>Posit Assistant has two modes, chosen automatically:</p>
 <ul>
 <li><strong>Like DataBot</strong> — small chunks, pauses for feedback</li>
 <li><strong>Agentic</strong> — plans and executes multi-step jobs</li>
@@ -187,7 +177,7 @@ Kia Mack and Colin Gillespie
 </section>
 <section id="better-under-the-hood" class="slide level2">
 <h2>Better under the hood</h2>
-<p>Beyond merging the two tools, Posit Assistant is much more <strong>cache efficient</strong> than the old combo.</p>
+<p>Beyond merging the two tools, Posit Assistant is much more <strong>cache efficient</strong> than the old combo, meaning less tokens used.</p>
 </section>
 <section id="what-it-can-see" class="slide level2">
 <h2>What it can see</h2>
@@ -195,31 +185,42 @@ Kia Mack and Colin Gillespie
 <ul>
 <li>R and Python sessions</li>
 <li>Open project files, highlighted code</li>
-<li>Variables pane — names, dimensions, columns</li>
-<li>Plots pane</li>
+<li>Variables</li>
+<li>Plots</li>
 </ul>
-<p>More context, smarter answers — it knows your data, not just your questions.</p>
-<!--DEMO
-- Session detection: Run `my_data <- ggplot2::mpg` in session 1, ask about my_data with session 2 selected, can't see it! switch back and it can
-- Using @ or opening files to reference them
-- Highlight specific lines of code 
--->
+<p>More context means smarter answers — it knows your data, not just your questions.</p>
+<aside class="notes">
+<ul>
+<li>Session detection: Run <code>my_data &lt;- ggplot2::mpg</code> in session 1, ask about my_data with session 2 selected, can’t see it! switch back and it can</li>
+<li>Using @ or opening files to reference them</li>
+<li>Highlight specific lines of code</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-it-can-do" class="slide level2">
 <h2>What it can do</h2>
 <ul>
-<li>Answer questions about your data and session</li>
-<li>Write, review and edit code from plain-language instructions</li>
-<li>Generate documentation and tests</li>
-<li>Debug errors and explain unexpected results</li>
-<li>Produce qmd reports and notebooks from chat history</li>
+<li><strong>Answer questions</strong> about your data and session</li>
+<li><strong>Write, review and edit</strong> code from plain-language instructions</li>
+<li><strong>Debug</strong> errors and explain unexpected results</li>
+<li>Produce <strong><code>qmd</code> reports and notebooks</strong> from chat history</li>
 </ul>
-<p>Best as a collaborator — great for drafting, but always review the output.</p>
+<p>Best as a collaborator. Great for drafting, but always review the output.</p>
 </section>
-<section id="where-to-chat" class="slide level2">
-<h2>Where to chat</h2>
+<section id="ways-to-chat" class="slide level2">
+<h2>Ways to chat</h2>
 <ul>
-<li><strong>Sidebar</strong> — for questions, exploration, and multi-step tasks</li>
+<li><strong>Activity Bar</strong> — for questions, exploration, and multi-step tasks</li>
 <li><strong>Inline chat</strong> — for editing or writing a specific piece of code in place</li>
 <li><strong>Error messages</strong> — click <strong>Fix</strong> or <strong>Explain</strong> on an error to trigger assistance</li>
 </ul>
@@ -233,13 +234,25 @@ Kia Mack and Colin Gillespie
 <li><strong>Adding code</strong> — place your cursor where you want new code, then open inline chat; the assistant inserts at that position</li>
 </ul>
 </section>
-<section id="demo" class="slide level2">
-<h2>Demo</h2>
-<!--DEMO Where to chat:
-- Sidebar panel — ask 'What dplyr function can I use to sort a table by date?'
-- Inline chat (`Ctrl+I`) — select the read_csv in last exercise scriptt, ask inline 'modify to trim whitespace from fields?'
-- Fix/Explain buttons on a console error (run `my_name = Colin` without quotes to get an error)
--->
+<section id="demo-ways-to-chat" class="slide level2">
+<h2>Demo: Ways to chat</h2>
+<aside class="notes">
+<ul>
+<li>Sidebar panel — ask ‘What dplyr function can I use to sort a table by date?’</li>
+<li>Inline chat (<code>Ctrl+I</code>) — highlight the read_csv line in last exercise script, ask inline ‘modify to trim whitespace from fields?’</li>
+<li>Fix/Explain buttons on a console error (run <code>my_name = Colin</code> without quotes to get an error)</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="a-word-on-trust" class="slide level2">
 <h2>A word on trust</h2>
@@ -274,23 +287,11 @@ Kia Mack and Colin Gillespie
 <h2>Your turn</h2>
 <p>Three exercises — one for each way of chatting:</p>
 <ol type="1">
-<li><strong>Inline chat</strong> — generate code <em>(5 mins)</em></li>
+<li><strong>Inline chat</strong> — generate a code snippet <em>(5 mins)</em></li>
 <li><strong>Error buttons</strong> — fix a bug <em>(5 mins)</em></li>
 <li><strong>Sidebar</strong> — explore data <em>(15 mins)</em></li>
 </ol>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>Not set up Posit Assistant on Positron yet? See <code>notes/pre-workshop-setup.md</code>.</p>
-</div>
-</div>
-</div>
+<p><em>Not set up Posit Assistant on Positron yet? See <code>notes/pre-workshop-setup.md</code></em></p>
 </section>
 <section id="exercise-1-a-gt-table" class="slide level2">
 <h2>Exercise 1: a <code>{gt}</code> table</h2>
@@ -305,7 +306,7 @@ Kia Mack and Colin Gillespie
 <section id="exercise-2-debug-a-script" class="slide level2">
 <h2>Exercise 2: debug a script</h2>
 <ol type="1">
-<li>Open <code>scripts/chapter2/exercise2.R</code> and run it</li>
+<li>Open <code>scripts/chapter2/exercise2.R</code> (or <code>exercise2.py</code> for Python) and run it</li>
 <li>On the console error, click <strong>Explain</strong> — does it identify the problem?</li>
 <li>Click <strong>Fix</strong> — read the change before accepting, then re-run</li>
 </ol>
@@ -314,7 +315,7 @@ Kia Mack and Colin Gillespie
 <h2>Exercise 3: Exploring data — Part A</h2>
 <ol type="1">
 <li>Run <code>scripts/chapter2/exercise3.R</code> to create <code>messy_sales</code></li>
-<li>In the sidebar, send an opening prompt like <em>“look at messy_sales”</em></li>
+<li>In the sidebar, send an opening prompt like <em>“Explore the messy_sales data”</em></li>
 <li>PA suggests follow-up prompts — click a couple and follow where they lead</li>
 </ol>
 </section>

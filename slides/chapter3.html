@@ -209,41 +209,52 @@ Kia Mack and Colin Gillespie
 </div>
 
 </section>
-<section id="introduction" class="slide level2">
-<h2>Introduction</h2>
-<ul>
-<li>Colin Gillespie</li>
-<li>Kia Mack</li>
-</ul>
-</section>
 <section id="commands" class="slide level2">
 <h2>Commands</h2>
-<p>Commands are slash-prefixed shortcuts that trigger specific behaviours. Type <code>/</code> in the chat to see the full list.</p>
+<ul>
+<li>Commands are slash-prefixed shortcuts that trigger specific behaviours</li>
+<li>Type <code>/</code> in the chat to see the full list</li>
+</ul>
 </section>
-<section id="commands-1" class="slide level2">
-<h2>Commands</h2>
-<p><em>Live Demo</em> <!--DEMO
-- Use / to show the full list
-- Show /about
-- show /context
---></p>
+<section>
+<section id="demo-commands" class="title-slide slide level1 center">
+<h1>Demo: Commands</h1>
+<aside class="notes">
+<ul>
+<li>Use / to show the full list</li>
+<li>Show /about</li>
+<li>show /context</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="exercise-1-report-6-mins" class="slide level2">
-<h2>Exercise 1: /report (6 mins)</h2>
+<section id="exercise-1-report-and-notebook-6-mins" class="slide level2">
+<h2>Exercise 1: <code>/report</code> and <code>/notebook</code> (6 mins)</h2>
 <ol type="1">
 <li>Run <code>scripts/chapter3/exercise1.qmd</code> to produce the happiness scatterplot</li>
-<li>In the sidebar, use <code>@</code> to add <code>part2.qmd</code> as context, then ask for an observation about the plot</li>
-<li>Run <code>/report</code> or</li>
+<li>In the sidebar, use <code>@</code> to add <code>exercise1.qmd</code> as context, then ask for an observation about the plot</li>
+<li>Run <code>/report</code> or <code>/notebook</code> to create a Quarto report or Jupyter Notebook from the chat</li>
 </ol>
-<p>Notice the <strong>AI disclaimer</strong> added automatically at the top. What would you need to do to feel happy removing this?</p>
-<p><strong>Prefer Jupyter notebooks?</strong> Use <code>/notebook</code> instead</p>
+<p>Notice the <strong>AI disclaimer</strong> added to the top of the report. What would you need to do to feel happy removing this?</p>
 </section>
 <section id="memory-agents.md" class="slide level2">
 <h2>Memory: AGENTS.md</h2>
 <p>Persistent context about your project — loaded at the start of every conversation</p>
 <ul>
 <li><code>AGENTS.md</code> at the project root is the standard name</li>
-<li><code>CLAUDE.md</code>, <code>GEMINI.md</code> etc. are <strong>not</strong> automatically read — migrate them with <code>/import-instructions</code></li>
+<li><code>CLAUDE.md</code>, <code>GEMINI.md</code> etc. are <strong>not</strong> automatically read
+<ul>
+<li>Migrate with <code>/import-instructions</code></li>
+</ul></li>
 </ul>
 </section>
 <section id="what-to-put-in-agents.md" class="slide level2">
@@ -257,9 +268,9 @@ Kia Mack and Colin Gillespie
 <li>Any context that would otherwise need re-explaining every session</li>
 </ul>
 </section>
-<section id="adding-memory-from-the-chat" class="slide level2">
-<h2>Adding memory from the chat</h2>
-<p>Three ways to create or update <code>AGENTS.md</code>:</p>
+<section id="writing-to-agents.md" class="slide level2">
+<h2>Writing to AGENTS.md</h2>
+<p>Three ways to create or update the file:</p>
 <ul>
 <li><strong><code>/savememory</code></strong> — saves the current conversation to <code>AGENTS.md</code> (creates it if needed)</li>
 <li><strong>Ask PA</strong> to draft or update it for the project</li>
@@ -267,8 +278,8 @@ Kia Mack and Colin Gillespie
 </ul>
 <p>Always review what gets saved.</p>
 </section>
-<section id="exercise-2-agents.md-write-it-6-mins" class="slide level2">
-<h2>Exercise 2: AGENTS.md — write it (6 mins)</h2>
+<section id="exercise-2-agents.md-write-it-and-test-it-9-mins" class="slide level2">
+<h2>Exercise 2: AGENTS.md — write it and test it (9 mins)</h2>
 <ol type="1">
 <li>On a new chat, explore the happiness data with PA for a few turns</li>
 <li>Run <code>/savememory</code> to save the conversation to <code>AGENTS.md</code></li>
@@ -279,35 +290,50 @@ Kia Mack and Colin Gillespie
 <span id="cb1-3"><a href=""></a><span class="ss">- </span>Always use tidyverse. Avoid base R loops.</span>
 <span id="cb1-4"><a href=""></a><span class="ss">- </span>Use the native pipe <span class="in">`|&gt;`</span>, not <span class="in">`%&gt;%`</span>.</span>
 <span id="cb1-5"><a href=""></a><span class="ss">- </span>Use <span class="in">`snake_case`</span> for all variable and function names.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="exercise-3-agents.md-test-it-3-mins" class="slide level2">
-<h2>Exercise 3: AGENTS.md — test it (3 mins)</h2>
-<p>Start a <strong>new conversation</strong> and ask:</p>
-<blockquote>
-<p>Write a quick script to load the 2019 happiness data and find the mean score by region.</p>
-</blockquote>
-<p>Does the output follow the conventions in your <code>AGENTS.md</code>?</p>
+<ol start="4" type="1">
+<li><p>Start a <strong>new conversation</strong> and ask:</p>
+<p><em>“Write a quick script to load the 2019 happiness data and find the mean score by region.”</em></p></li>
+<li><p>Does the output follow the conventions in your <code>AGENTS.md</code>?</p></li>
+</ol>
 </section>
 <section id="documentation-and-tests" class="slide level2">
 <h2>Documentation and tests</h2>
 <p>LLMs are really good at writing documentation and unit tests — but left alone they tend to be verbose.</p>
 <p><code>AGENTS.md</code> is where you set the house style so you don’t have to request it every time.</p>
 </section>
-<section id="exercise-4-agents.md-house-style-6-mins" class="slide level2">
-<h2>Exercise 4: AGENTS.md — house style (6 mins)</h2>
+<section id="exercise-3-agents.md-house-style-6-mins" class="slide level2">
+<h2>Exercise 3: AGENTS.md — house style (6 mins)</h2>
 <ol type="1">
-<li>Ask PA to document <code>rolling_summary()</code> in <code>scripts/chapter3/exercise2.R</code></li>
+<li>Ask PA to document <code>rolling_summary()</code> in <code>scripts/chapter3/exercise3.R</code></li>
 <li>Is there anything you don’t like about how it’s written it?</li>
 <li>Turn that into a rule, e.g <code>/savememory Roxygen documentation should be concise, and should not include examples</code></li>
 <li>Open a <strong>new chat</strong> and ask it to document the function again</li>
 <li>Did it pick up the new rule?</li>
 </ol>
-<!-- The point is adding a *documentation rule* to AGENTS.md and seeing it stick. PA writes good roxygen but tends to be verbose / example-heavy - that's usually what learners want to trim. A new chat proves the rule is loaded from AGENTS.md, not just remembered in the session. rolling_summary() ships undocumented in example_functions.R as the target. -->
+<aside class="notes">
+<p>Adding a <em>documentation rule</em> to AGENTS.md and seeing it stick.</p>
+<p>A new chat proves the rule is loaded from AGENTS.md, not just remembered in the session. rolling_summary() ships undocumented in example_functions.R as the target.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="skills" class="slide level2">
 <h2>Skills</h2>
-<p>Specialised knowledge modules PA loads automatically when they’re relevant — you don’t activate them.</p>
-<p>You can add your own, but you <strong>can’t force one to load</strong> — PA decides from your request.</p>
+<ul>
+<li>Specialised knowledge modules PA loads automatically when they’re relevant</li>
+<li>You can add your own, but you <strong>can’t force one to load</strong>
+<ul>
+<li>PA decides from your request</li>
+</ul></li>
+</ul>
 </section>
 <section id="built-in-skills" class="slide level2">
 <h2>Built-in skills</h2>
@@ -340,8 +366,8 @@ Kia Mack and Colin Gillespie
 <td>Shiny dashboards with bslib</td>
 </tr>
 <tr class="odd">
-<td><code>report</code></td>
-<td>Quarto docs/notebooks from a conversation</td>
+<td><code>report</code>/ <code>notebook</code></td>
+<td>Quarto docs/Jupyter notebooks from a conversation</td>
 </tr>
 <tr class="even">
 <td><code>import-instructions</code></td>
@@ -352,15 +378,16 @@ Kia Mack and Colin Gillespie
 <td>author new skills</td>
 </tr>
 <tr class="even">
-<td><code>connect-cloud-deploy</code> · <code>snowflake</code></td>
-<td>deploy to Connect Cloud · query Snowflake</td>
+<td><code>connect-cloud-deploy</code></td>
+<td>deploy to Connect Cloud</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="adding-your-own" class="slide level2">
 <h2>Adding your own</h2>
-<p>Easiest way: ask PA to create one with the <code>create-skill</code> skill. Tell it whether it’s for the <strong>project</strong> or for <strong>you</strong>:</p>
+<p>Easiest way: ask PA to create one with the <code>create-skill</code> skill.</p>
+<p>Tell it whether it’s for the <strong>project</strong> or for <strong>you</strong>:</p>
 <ul>
 <li><strong>Project</strong> — <code>.positai/skills/&lt;name&gt;/</code> - this project (takes priority)</li>
 <li><strong>User</strong> — <code>~/.positai/skills/&lt;name&gt;/</code> - all projects</li>
@@ -381,6 +408,22 @@ Kia Mack and Colin Gillespie
 <li>Examines the codebase read-only and asks clarifying questions</li>
 <li>Writes a step-by-step plan to <code>.positai/plans/</code> <strong>before</strong> changing anything</li>
 <li>You review and approve the plan first</li>
+</ul>
+</section>
+<section id="example-when-to-use-plan" class="slide level2">
+<h2>Example: When to use /plan</h2>
+<ul>
+<li>This branch contains an out of date MR.</li>
+<li>Compare to main and create small MRs.</li>
+<li>Push each MR to github.com, create a sensible description and assign to me</li>
+</ul>
+<p><strong>This might take 5 mins</strong></p>
+</section>
+<section id="example-when-to-use-plan-1" class="slide level2">
+<h2>Example: When to use /plan</h2>
+<ul>
+<li>This directory contains a long R script.</li>
+<li>Separate out the script into an collection of smaller files.</li>
 </ul>
 </section>
 <section id="clean-mode" class="slide level2">
@@ -443,7 +486,7 @@ Kia Mack and Colin Gillespie
 </ul>
 <p>Worth it when running scripts you didn’t write, or checking packages and file structure.</p>
 
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

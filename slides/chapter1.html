@@ -165,6 +165,7 @@ Kia Mack and Colin Gillespie
 <ul>
 <li>Improving your workflow with Positron and AI</li>
 <li>Introduction to Posit Assistant</li>
+<li><em>Break</em></li>
 <li>Posit Assistant: Memory, Skills, and Permissions</li>
 <li>Capstone: a TidyTuesday exercise</li>
 </ul>
@@ -194,6 +195,12 @@ Kia Mack and Colin Gillespie
 </ul></li>
 </ul>
 </section>
+<section id="workshop-materials" class="slide level2">
+<h2>Workshop materials</h2>
+<p>Slides, exercises and data are all on GitHub:</p>
+<p><a href="https://github.com/jumpingrivers/2026-positron-and-ai-resources" class="uri">https://github.com/jumpingrivers/2026-positron-and-ai-resources</a></p>
+<p>Download the ZIP, or clone it.</p>
+</section>
 <section id="what-is-positron" class="slide level2">
 <h2>What is Positron?</h2>
 <ul>
@@ -206,6 +213,7 @@ Kia Mack and Colin Gillespie
 </section>
 <section id="positron-tour" class="slide level2">
 <h2>Positron Tour</h2>
+<!-- This bit is very AI generated, and I don't fully undertsand it but it works -->
 <style>
 .positron-map { position: relative; width: 100%; max-width: 1050px; margin: 0 auto; }
 .positron-map > img { width: 100%; display: block; border-radius: 4px; }
@@ -214,6 +222,16 @@ Kia Mack and Colin Gillespie
   display: flex; align-items: center; justify-content: center;
   color: #fff; font-weight: 700; font-size: 1em; letter-spacing: .02em;
   text-shadow: 0 2px 8px rgba(0,0,0,.65);
+}
+/* The JR theme forces all .fragment elements visible and just recolours them.
+   Restore the appear-on-step behaviour for the map zones. */
+.reveal .positron-map .zone.fragment {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+.reveal .positron-map .zone.fragment.visible {
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 </style>
 <div class="positron-map">
@@ -224,63 +242,71 @@ Kia Mack and Colin Gillespie
   <div class="zone fragment" style="left:73%; top:0;   width:23%; height:100%; background:rgba(214,96,77,.55);">Understand</div>
 </div>
 </section>
-<section id="touring-the-window" class="slide level2">
-<h2>Touring the window</h2>
-<p><em>Live demo</em></p>
-<!--DEMO
-Walk through each area live in Positron, tying back to the Manage / Write / Run / Understand map:
-
-- Activity bar (Manage) - explore files, source control, extensions, debugging.
-- Extensions - formatters (Air), linters (Ruff), Quarto; and fun ones like VS Code Pets.
-- Editor (Write) - where you write scripts, notebooks and Quarto docs; multi-language, with syntax highlighting and inline results.
-- Command Palette - Ctrl/Cmd+Shift+P; VS Code-style quick navigation across files, symbols and commands.
-- Console (Run) - like RStudio's, but with multiple independent sessions and better Python integration.
-- Variables and Data panes (Understand) - inspect environment objects in an interactive viewer; open a data frame in the Data Explorer.
-
-Then run the whole thing end-to-end as a typical data science workflow:
-
-1. Open a project, explore the directory with Explorer
-2. Run a script to load some data, manipulate and plot
-3. Explore a data frame with the Data Explorer
-4. Inspect variables
-5. Flick through plots
--->
+<section id="demo-positron-ide" class="slide level2">
+<h2>Demo: Positron IDE</h2>
+<aside class="notes">
+<p>Walk through each area live in Positron, tying back to the Manage / Write / Run / Understand map:</p>
+<ul>
+<li>Activity bar (Manage) - explore files, source control, extensions, debugging.</li>
+<li>Extensions - formatters (Air), linters (Ruff), Quarto; and fun ones like VS Code Pets.</li>
+<li>Editor (Write) - where you write scripts, notebooks and Quarto docs; multi-language, with syntax highlighting and inline results.</li>
+<li>Command Palette - Ctrl/Cmd+Shift+P; VS Code-style quick navigation across files, symbols and commands.</li>
+<li>Console (Run) - like RStudio’s, but with multiple independent sessions and better Python integration.</li>
+<li>Variables and Data panes (Understand) - inspect environment objects in an interactive viewer; open a data frame in the Data Explorer.</li>
+</ul>
+<p>Demo with some data:</p>
+<ol type="1">
+<li>Explore the directory with Explorer</li>
+<li>Run a scripts/chapter1/exercise1.R to load some data and plot</li>
+<li>Explore a data frame with the Data Explorer</li>
+<li>Inspect variables</li>
+<li>Open plot</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="positron-projects" class="slide level2">
 <h2>Positron Projects</h2>
 <ul>
 <li>Just directories — no special project file needed</li>
-<li><strong>Python</strong> template creates an isolated <code>.venv</code> automatically</li>
+<li><strong>Python</strong> creates an isolated <code>.venv</code> automatically</li>
 <li><strong>R</strong> template optionally initialises <code>renv</code> — off by default, for advanced use</li>
 <li>Both add an appropriate <code>.gitignore</code></li>
 </ul>
 </section>
-<section id="exercise-1---part-a-running-code-and-the-variables-pane-5-mins" class="slide level2">
-<h2>Exercise 1 - Part A: Running code and the Variables pane (5 mins)</h2>
+<section id="exercise-1a-running-code-and-the-data-pane-5-mins" class="slide level2">
+<h2>Exercise 1A: Running code and the Data pane (5 mins)</h2>
 <ol type="1">
-<li>Open <code>scripts/chapter1/exercise1.R</code></li>
+<li>Open <code>scripts/chapter1/exercise1.R</code> (or <code>exercise1.py</code> for Python)</li>
 <li>Run the whole script line by line with <code>Ctrl + Enter</code></li>
-<li>In the <strong>Data pane</strong>, expand the summary of the <code>happiness</code> dataframe</li>
+<li>In the <strong>Variables pane</strong>, expand the summary of the <code>happiness</code> dataframe</li>
 </ol>
 <ul>
-<li>How many rows and columns are in the data?</li>
-<li>What datatypes exist in the dataset?</li>
-<li>Based only on the Data pane summary, what do you think the dataset shows?</li>
+<li>How many rows and columns are in the dataframe?</li>
+<li>What datatypes exist in the dataframe?</li>
+<li>Based only on the Variables pane summary, what do you think the data shows?</li>
 </ul>
 </section>
-<section id="exercise-1---part-b-the-data-explorer-5-mins" class="slide level2">
-<h2>Exercise 1 - Part B: The Data Explorer (5 mins)</h2>
-<ol type="1">
-<li>From the Data pane, click the grid icon on the <strong>happiness</strong> dataset to open the <strong>Data Explorer</strong></li>
-</ol>
+<section id="exercise-1b-the-data-explorer-5-mins" class="slide level2">
+<h2>Exercise 1B: The Data Explorer (5 mins)</h2>
+<p>From the <strong>Variables pane</strong>, click the grid icon on the <strong>happiness</strong> dataset to open the <strong>Data Explorer</strong></p>
 <ul>
 <li>How many countries have a happiness Score above 6? <em>(Hint: Right click a column to apply filters and sort columns)</em></li>
 <li>Which country has the highest Generosity score?</li>
 <li>Which of the 10 lowest ranking countries has the highest GDP per capita?</li>
 </ul>
 </section>
-<section id="exercise-1---part-c-the-plots-pane-5-mins" class="slide level2">
-<h2>Exercise 1 - Part C: The Plots pane (5 mins)</h2>
+<section id="exercise-1c-the-plots-pane-5-mins" class="slide level2">
+<h2>Exercise 1C: The Plots pane (5 mins)</h2>
 <ol type="1">
 <li>Open the plots pane to view the scatter plot created from the <code>happiness</code> data frame</li>
 <li>Look through the Plots pane tool bar</li>
