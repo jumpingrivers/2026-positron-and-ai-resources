@@ -1,0 +1,208 @@
+:root {
+  --jr-target-width: 1600px;
+  --jr-target-height: 900px;
+  --jr-menu-button-offset: 8px;
+  --jr-menu-button-size: 50px;
+  --jr-header-height: 60px;
+  --jr-footer-height: 60px;
+  --jr-slides-min-padding: 40px;
+  --jr-content-side-padding: 60px;
+  --jr-slide-background: white;
+  --jr-header-background: transparent;
+  --jr-content-background: transparent;
+  --jr-footer-background: transparent;
+  --jr-fullscreen-background: black;
+  --jr-background: #DDDDDD;
+  
+  --jr-scale-factor: 1;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+}
+
+[class^="jr-"] {
+  box-sizing: border-box;
+}
+
+.jr-slides-wrapper-outer {
+  width: 100%;
+  height: 100%;
+  padding: var(--jr-slides-min-padding);
+  background-color: var(--jr-background);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.jr-slides-wrapper-mid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.jr-slides-wrapper-inner {
+  width: calc(var(--jr-target-width) * var(--jr-scale-factor));
+  height: calc(var(--jr-target-height) * var(--jr-scale-factor));
+  filter: drop-shadow(-0.1rem -0.1rem 5px rgba(0, 0, 0, 0.2));
+}
+
+.jr-slide {
+  display: flex !important;
+  flex-direction: column;
+
+  height: 100%;
+}
+
+.jr-slide header {
+  height: var(--jr-header-height);
+  background: var(--jr-header-background);
+}
+
+.jr-slide footer {
+  height: var(--jr-footer-height);
+  background-color: var(--jr-footer-background);
+}
+
+.jr-content-wrapper-outer {
+  flex: 1 1 auto;
+  background-color: var(--jr-content-background);
+  padding: 0 var(--jr-content-side-padding);
+}
+
+.jr-content-wrapper-mid {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.jr-title-slide .jr-content-wrapper-mid {
+  justify-content: center;
+}
+
+.reveal .jr-slides-container {
+  background-color: var(--jr-slide-background);
+  position: relative;
+  width: var(--jr-target-width);
+  height: var(--jr-target-height);
+  transform: scale(var(--jr-scale-factor));
+  transform-origin: 0 0;
+}
+
+.backgrounds, .footer-default {
+  display: none;
+}
+
+.reveal .jr-menu-button {
+  position: absolute;
+  filter: opacity(0.35);
+  transform: scale(var(--jr-scale-factor));
+  cursor: pointer;
+  --jr-scaled-menu-button-offset: calc(var(--jr-menu-button-offset) * var(--jr-scale-factor));
+}
+
+.reveal .jr-menu-button button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.reveal .jr-menu-button i {
+  filter: grayscale(1);
+}
+
+.reveal .jr-menu-button:hover {
+  filter: opacity(0.75);
+}
+
+.reveal .jr-menu-button .fas::before {
+  height: var(--jr-menu-button-size) !important;
+  width: var(--jr-menu-button-size) !important;
+  background-size: var(--jr-menu-button-size) var(--jr-menu-button-size) !important;
+}
+
+.reveal .jr-menu-button[data-pos="bottom-left"] {
+  top: unset;
+  right: unset;
+  bottom: var(--jr-scaled-menu-button-offset);
+  left: var(--jr-scaled-menu-button-offset);
+  transform-origin: 0% 100%;
+}
+
+.reveal .jr-menu-button[data-pos="top-left"] {
+  top: var(--jr-scaled-menu-button-offset);
+  right: unset;
+  bottom: unset;
+  left: var(--jr-scaled-menu-button-offset);
+  transform-origin: 0% 0%;
+}
+
+.reveal .jr-menu-button[data-pos="top-right"] {
+  top: var(--jr-scaled-menu-button-offset);
+  right: var(--jr-scaled-menu-button-offset);
+  bottom: unset;
+  left: unset;
+  transform-origin: 100% 0%;
+}
+
+.reveal .jr-menu-button[data-pos="bottom-right"] {
+  top: unset;
+  right: var(--jr-scaled-menu-button-offset);
+  bottom: var(--jr-scaled-menu-button-offset);
+  left: unset;
+  transform-origin: 100% 100%;
+}
+
+html:fullscreen {
+  background-color: var(--jr-fullscreen-background);
+}
+
+:fullscreen .reveal-viewport {
+  background-color: transparent;
+}
+
+:fullscreen .reveal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+:fullscreen .jr-slides-wrapper-outer {
+  padding: 0;
+  background-color: transparent;
+}
+
+:fullscreen .jr-slides-wrapper-inner {
+  position: relative;
+  padding: 0;
+  filter: none;
+}
+
+:fullscreen .reveal .jr-slides-container {
+  position: static;
+  transform-origin: 50% 0%;
+}
+
+:fullscreen .reveal .jr-menu-button i {
+  visibility: hidden;
+}
+
+:fullscreen .reveal .jr-menu-button:hover i {
+  visibility: unset;
+}
+
+.slide-menu-items .slide-tool-item[data-item="2"] {
+  display: none;
+}
+
+.overlay-help .viewport-inner tbody tr:nth-child(9) {
+  display: none;
+}

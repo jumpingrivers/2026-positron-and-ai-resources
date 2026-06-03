@@ -1,0 +1,34 @@
+---
+title: "Exploring the 2019 World Happiness Report"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| include: false
+library("tidyverse")
+library("ggrepel")
+library("gt")
+
+happiness = read_csv(here::here("data", "2019.csv"), show_col_types = FALSE)
+```
+
+Is there a relationship between economic output and happiness? The 2019 World Happiness Report ranks `r nrow(happiness)` countries using a score based on life evaluations from the Gallup World Poll.
+
+```{r}
+ggplot(happiness, aes(x = `GDP per capita`, y = Score)) +
+  geom_point(alpha = 0.7, size = 3, color = "grey70") +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  labs(
+    title = "Happiness vs GDP per capita (2019)",
+    subtitle = "World Happiness Report",
+    x = "GDP per capita",
+    y = "Happiness score"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 14, face = "bold"),
+    plot.subtitle = element_text(size = 12)
+  )
+```

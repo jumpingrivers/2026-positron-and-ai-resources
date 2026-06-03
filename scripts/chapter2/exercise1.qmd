@@ -1,0 +1,24 @@
+---
+title: "Exploring the 2019 World Happiness Report"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| include: false
+library("tidyverse")
+library("gt")
+
+happiness = read_csv(here::here("data", "2019.csv"), show_col_types = FALSE)
+```
+
+Is there a relationship between economic output and happiness?
+The 2019 World Happiness Report ranks `r nrow(happiness)` countries using a score based on
+life evaluations from the Gallup World Poll.
+
+
+```{r}
+#| label: your-plot-here
+
+```
