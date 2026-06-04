@@ -217,30 +217,22 @@ Kia Mack and Colin Gillespie
 </ul>
 <p>Best as a collaborator. Great for drafting, but always review the output.</p>
 </section>
-<section id="ways-to-chat" class="slide level2">
-<h2>Ways to chat</h2>
+<section id="how-you-chat" class="slide level2">
+<h2>How you chat</h2>
+<p>Posit Assistant lives in the <strong>Activity Bar</strong> sidebar — one place for everything, unlike it’s predecessors.</p>
 <ul>
-<li><strong>Activity Bar</strong> — for questions, exploration, and multi-step tasks</li>
-<li><strong>Inline chat</strong> — for editing or writing a specific piece of code in place</li>
-<li><strong>Error messages</strong> — click <strong>Fix</strong> or <strong>Explain</strong> on an error to trigger assistance</li>
-</ul>
-<p>A rough guide: if you want to <em>change</em> something specific, use inline. If you want to <em>discuss</em> or <em>explore</em>, use the sidebar.</p>
-</section>
-<section id="opening-inline-chat" class="slide level2">
-<h2>Opening inline chat</h2>
-<p><code>Ctrl+I</code> (Windows/Linux) or <code>Cmd+I</code> (Mac) opens inline chat:</p>
-<ul>
-<li><strong>Modifying code</strong> — select the code first, then open inline chat; the assistant edits that selection</li>
-<li><strong>Adding code</strong> — place your cursor where you want new code, then open inline chat; the assistant inserts at that position</li>
+<li><strong>Ask</strong> — questions, exploration, multi-step tasks</li>
+<li><strong>Code in place</strong> — put your cursor where you want a change, or highlight some code, then ask</li>
+<li><strong>Errors</strong> — run the code, then ask it to fix or explain the error in the console</li>
 </ul>
 </section>
-<section id="demo-ways-to-chat" class="slide level2">
-<h2>Demo: Ways to chat</h2>
+<section id="demo-chatting" class="slide level2">
+<h2>Demo: chatting</h2>
 <aside class="notes">
 <ul>
 <li>Sidebar panel — ask ‘What dplyr function can I use to sort a table by date?’</li>
-<li>Inline chat (<code>Ctrl+I</code>) — highlight the read_csv line in last exercise script, ask inline ‘modify to trim whitespace from fields?’</li>
-<li>Fix/Explain buttons on a console error (run <code>my_name = Colin</code> without quotes to get an error)</li>
+<li>Code in place — place the cursor on the read_csv line in last exercise script, ask PA ‘modify to trim whitespace from fields?’</li>
+<li>Console error — run <code>my_name = Colin</code> without quotes to get an error, then ask PA to fix/explain it</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -285,11 +277,11 @@ Kia Mack and Colin Gillespie
 </section>
 <section id="your-turn" class="slide level2">
 <h2>Your turn</h2>
-<p>Three exercises — one for each way of chatting:</p>
+<p>Three exercises:</p>
 <ol type="1">
-<li><strong>Inline chat</strong> — generate a code snippet <em>(5 mins)</em></li>
-<li><strong>Error buttons</strong> — fix a bug <em>(5 mins)</em></li>
-<li><strong>Sidebar</strong> — explore data <em>(15 mins)</em></li>
+<li><strong>Code in place</strong> — generate a code snippet <em>(5 mins)</em></li>
+<li><strong>Console error</strong> — fix a bug <em>(5 mins)</em></li>
+<li><strong>Sidebar</strong> — explore some messy data <em>(15 mins)</em></li>
 </ol>
 <p><em>Not set up Posit Assistant on Positron yet? See <code>notes/pre-workshop-setup.md</code></em></p>
 </section>
@@ -297,7 +289,7 @@ Kia Mack and Colin Gillespie
 <h2>Exercise 1: a <code>{gt}</code> table</h2>
 <ol type="1">
 <li>Open <code>scripts/chapter2/exercise1.qmd</code>, run the first cell</li>
-<li>In the empty cell, open inline chat (<code>Ctrl+I</code>)</li>
+<li>Place your cursor in the empty cell</li>
 <li>Ask Posit Assistant for a <code>{gt}</code> table comparing the 10 highest-ranked countries</li>
 <li>Run it — do you understand every line? Anything you’d do differently?</li>
 <li><em>If time:</em> ask it to make the table more colourful</li>
@@ -307,8 +299,8 @@ Kia Mack and Colin Gillespie
 <h2>Exercise 2: debug a script</h2>
 <ol type="1">
 <li>Open <code>scripts/chapter2/exercise2.R</code> (or <code>exercise2.py</code> for Python) and run it</li>
-<li>On the console error, click <strong>Explain</strong> — does it identify the problem?</li>
-<li>Click <strong>Fix</strong> — read the change before accepting, then re-run</li>
+<li>Ask Posit Assistant to <strong>explain</strong> the console error — does it identify the problem?</li>
+<li>Ask it to <strong>fix</strong> the error — read the change before accepting, then re-run</li>
 </ol>
 </section>
 <section id="exercise-3-exploring-data-part-a" class="slide level2">

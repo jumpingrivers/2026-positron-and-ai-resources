@@ -1,9 +1,9 @@
 library(tidyverse)
 
-happiness <- read_csv(here::here("data", "2019.csv"), show_col_types = FALSE)
+happiness = read_csv(here::here("data", "2019.csv"), show_col_types = FALSE)
 
 # Top 10 happiest countries
-top_10 <- happiness |>
+top_10 = happiness |>
   arrange(desc(Score)) |>
   head(10)
 
